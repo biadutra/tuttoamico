@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agendar Horário | Tutto Amico</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="agendar.css">
+</head>
+<body>
+  <main class="container-agendar">
+    <h1>Agende seu horário</h1>
+    <form id="formAgenda">
+      <label>
+        Nome:<br>
+        <input type="text" name="nome" required>
+      </label>
+      <label>
+        Telefone:<br>
+        <input type="tel" name="telefone" required>
+      </label>
+      <label>
+        Data:<br>
+        <input type="date" name="data" required>
+      </label>
+      <label>
+        Horário:<br>
+        <input type="time" name="hora" required>
+      </label>
+      <label>
+        Procedimento desejado:<br>
+        <input type="text" name="procedimento" required>
+      </label>
+      <label>
+        Mensagem:<br>
+        <textarea name="mensagem" rows="2"></textarea>
+      </label>
+      <button type="submit" class="btn">Enviar para WhatsApp</button>
+    </form>
+  </main>
+  <script>
+    document.getElementById('formAgenda').onsubmit = function(e) {
+      e.preventDefault();
+      const form = e.target;
+      // Substitua pelo seu número com DDD, apenas números
+      const fone = '11993725955';
+      const nome = encodeURIComponent(form.nome.value);
+      const telefone = encodeURIComponent(form.telefone.value);
+      const data = encodeURIComponent(form.data.value);
+      const hora = encodeURIComponent(form.hora.value);
+      const proc = encodeURIComponent(form.procedimento.value);
+      const mensagem = encodeURIComponent(form.mensagem.value);
+
+      const text = `Olá! Gostaria de agendar um horário.\nNome: ${nome}\nTelefone: ${telefone}\nData: ${data}\nHora: ${hora}\nProcedimento: ${proc}\nMensagem: ${mensagem}`;
+      window.open(`https://wa.me/${fone}?text=${text}`, '_blank');
+    }
+  </script>
+</body>
+</html>

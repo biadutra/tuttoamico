@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mega hair | Tutto Amico</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="mega.css" />
+</head>
+<body>
+  <header>
+    <nav class="navbar">
+      <div class="nav-container">
+        <img src="img/logo.png" alt="Logo Tutto Amico" class="logo" />
+        <ul class="nav-menu">
+          <li><a href="index.html">Home</a></li>
+        
+        </ul>
+      </div>
+    </nav>
+  </header>
+  <main>
+    <section class="section-header">
+      <h1>Mega hair</h1>
+      <img src="img/mega.jpg" alt="Mega Hair" class="section-img" />
+    </section>
+    <section class="section-descricao">
+      <h2>Sobre o Procedimento</h2>
+      <p>
+        O Mega Hair é uma técnica que proporciona um alongamento capilar com fios naturais ou sintéticos, devolvendo volume e comprimento ao cabelo. Utilizamos métodos seguros e de alta qualidade para garantir resultados naturais e duradouros. Nossos profissionais são especializados para cuidar do seu cabelo com responsabilidade e dedicação.
+      </p>
+    </section>
+    <section class="section-carrossel">
+      <h2>Galeria de Mega Hair</h2>
+      <div class="carrossel">
+        <button class="carrossel-prev">&#10094;</button>
+        <div class="carrossel-fotos">
+          <img src="img/mega1.jpg" alt="Mega Hair 1" class="carrossel-img" />
+          <img src="img/mega2.jpg" alt="Mega Hair 2" class="carrossel-img" />
+          <img src="img/mega3.jpg" alt="Mega Hair 3" class="carrossel-img" />
+        </div>
+        <button class="carrossel-next">&#10095;</button>
+      </div>
+    </section>
+    <section class="section-agenda">
+      <h2>Agende seu horário</h2>
+      <form class="form-agenda">
+        <label>Nome:<br /><input type="text" name="nome" required /></label>
+        <label>Telefone:<br /><input type="tel" name="telefone" required /></label>
+        <label>E-mail:<br /><input type="email" name="email" /></label>
+        <label>Data:<br /><input type="date" name="data" required /></label>
+        <label>Horário:<br /><input type="time" name="hora" required /></label>
+        <label>Mensagem:<br /><textarea name="mensagem" rows="2"></textarea></label>
+        <button type="submit" class="btn">Solicitar Agendamento</button>
+      </form>
+    </section>
+  </main>
+  <script>
+    const fotos = document.querySelectorAll(".carrossel-img");
+    let idx = 0;
+    function mostrarFoto(n) {
+      fotos.forEach((foto, i) => {
+        foto.style.display = i === n ? "block" : "none";
+      });
+    }
+    document.querySelector(".carrossel-prev").onclick = () => {
+      idx = idx <= 0 ? fotos.length - 1 : idx - 1;
+      mostrarFoto(idx);
+    };
+    document.querySelector(".carrossel-next").onclick = () => {
+      idx = idx >= fotos.length - 1 ? 0 : idx + 1;
+      mostrarFoto(idx);
+    };
+    mostrarFoto(idx);
+  </script>
+</body>
+</html>

@@ -1,0 +1,73 @@
+body {
+  font-family: 'Montserrat', Arial, sans-serif;
+  margin: 0;
+  background: #fff;
+  color: #312720;
+}
+.container-agendar {
+  max-width: 420px;
+  background: #f8f8f8;
+  margin: 44px auto;
+  border-radius: 22px;
+  padding: 45px 24px 35px 24px;
+  box-shadow: 0 2px 24px rgba(0,0,0,0.07);
+}
+.container-agendar h1 {
+  text-align: center;
+  font-size: 1.7rem;
+  font-weight: 700;
+  color: #b89d5b;
+  margin-bottom: 30px;
+}
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+label {
+  font-size: 1.08rem;
+  margin-bottom: 6px;
+}
+input, textarea {
+  width: 100%;
+  border-radius: 9px;
+  border: 1px solid #bdbdbd;
+  padding: 10px 8px;
+  margin-top: 2px;
+  background: #fffdf8;
+  font-size: 1rem;
+  margin-bottom: 10px;
+}
+input:focus, textarea:focus {
+  outline: 2px solid #b89d5b;
+  background: #fffbe6;
+}
+.btn {
+  background: #b89d5b;
+  color: #fff;
+  padding: 10px 22px;
+  border-radius: 18px;
+  font-size: 1.13rem;
+  font-weight: 600;
+  border: none;
+  box-shadow: 0 1px 7px rgba(0,0,0,0.05);
+  cursor: pointer;
+  transition: background .19s, color .19s, transform .16s;
+  margin-top: 8px;
+}
+.btn:hover, .btn:focus {
+  background: #edd08b;
+  color: #312720;
+  transform: scale(1.04);
+}
+
+@media (max-width: 600px) {
+  .container-agendar {
+    padding: 16px 2vw;
+    max-width: 99vw;
+    margin: 22px 0;
+  }
+  .container-agendar h1 {
+    font-size: 1.11rem;
+  }
+}

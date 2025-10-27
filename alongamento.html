@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Alongamento em Gel | Tutto Amico</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="alongamento.css" />
+</head>
+<body>
+  <header>
+    <nav class="navbar">
+      <div class="nav-container">
+        <img src="img/logo.png" alt="Logo Tutto Amico" class="logo" />
+        <ul class="nav-menu">
+          <li><a href="index.html">Home</a></li>
+          
+        </ul>
+      </div>
+    </nav>
+  </header>
+  <main>
+    <section class="section-header">
+      <h1>Alongamento em Gel</h1>
+      <img src="img/alongamento.jpg" alt="Alongamento em Gel" class="section-img" />
+    </section>
+    <section class="section-descricao">
+      <h2>Sobre o Procedimento</h2>
+      <p>
+        O Alongamento em Gel é uma técnica popular para quem busca unhas mais longas e resistentes com acabamento natural e brilho duradouro. Utilizamos produtos de alta qualidade e profissionais especializados para garantir resultados impecáveis e cuidados que preservam a saúde das suas unhas.
+      </p>
+    </section>
+    <section class="section-carrossel">
+      <h2>Galeria de Alongamento em Gel</h2>
+      <div class="carrossel">
+        <button class="carrossel-prev">&#10094;</button>
+        <div class="carrossel-fotos">
+          <img src="img/alongamento1.jpg" alt="Alongamento 1" class="carrossel-img" />
+          <img src="img/alongamento2.jpg" alt="Alongamento 2" class="carrossel-img" />
+          <img src="img/alongamento3.jpg" alt="Alongamento 3" class="carrossel-img" />
+        </div>
+        <button class="carrossel-next">&#10095;</button>
+      </div>
+    </section>
+    <section class="section-agenda">
+      <h2>Agende seu horário</h2>
+      <form class="form-agenda">
+        <label>Nome:<br /><input type="text" name="nome" required /></label>
+        <label>Telefone:<br /><input type="tel" name="telefone" required /></label>
+        <label>E-mail:<br /><input type="email" name="email" /></label>
+        <label>Data:<br /><input type="date" name="data" required /></label>
+        <label>Horário:<br /><input type="time" name="hora" required /></label>
+        <label>Mensagem:<br /><textarea name="mensagem" rows="2"></textarea></label>
+        <button type="submit" class="btn">Solicitar Agendamento</button>
+      </form>
+    </section>
+  </main>
+  <script>
+    const fotos = document.querySelectorAll(".carrossel-img");
+    let idx = 0;
+    function mostrarFoto(n) {
+      fotos.forEach((foto, i) => {
+        foto.style.display = i === n ? "block" : "none";
+      });
+    }
+    document.querySelector(".carrossel-prev").onclick = () => {
+      idx = idx <= 0 ? fotos.length - 1 : idx - 1;
+      mostrarFoto(idx);
+    };
+    document.querySelector(".carrossel-next").onclick = () => {
+      idx = idx >= fotos.length - 1 ? 0 : idx + 1;
+      mostrarFoto(idx);
+    };
+    mostrarFoto(idx);
+  </script>
+</body>
+</html>

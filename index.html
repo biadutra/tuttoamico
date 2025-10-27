@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tutto Amico - Salão de Beleza</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <nav class="navbar">
+      <div class="nav-container">
+        <img src="img/logo.png" alt="Logo Tutto Amico" class="logo">
+        <ul class="nav-menu">
+          <li><a href="#nav-container">Home</a></li>
+          <li><a href="#about">Sobre nós</a></li>
+          <li><a href="#services">Serviços</a></li>
+          <li><a href="#contato">Contato</a></li>
+        </ul>
+      </div>
+    </nav>
+    <div class="hero">
+      <div class="content">
+        <h1>Cada cliente é único, e sua<br>experiência no Tutto Amico também</h1>
+        <p>Aqui, você encontra especialistas que realmente entendem suas necessidades, garantindo um resultado que valoriza sua personalidade e estilo. Salão localizado na Vila das Castanheiras, em Osasco.<br>Estacionamento gratuito.</p>
+        <a href="agendar.html" class="btn">Agendar Horário</a>
+
+      </div>
+    </div>
+  </header>
+  <main>
+    <div class="section-title">Nossas Especialidades</div>
+    <div class="subtitle">O Melhor Salão de Beleza de Osasco e Região</div>
+    <div class="services">
+      <div class="service-card reveal">
+  <img src="img/corte.png" alt="">
+  <div class="overlay">
+    <h3>Cortes Femininos e Masculinos</h3>
+    <a href="cortes.html" class="btn">Saiba Mais</a>
+  </div>
+</div>
+<div class="service-card reveal">
+  <img src="img/mega.jpg" alt="">
+  <div class="overlay">
+    <h3>Mega hair</h3>
+    <a href="mega.html" class="btn">Saiba Mais</a>
+  </div>
+</div>
+<div class="service-card reveal">
+  <img src="img/coloracao.jpg" alt="">
+  <div class="overlay">
+    <h3>Coloração</h3>
+    <a href="coloracao.html" class="btn">Saiba Mais</a>
+  </div>
+</div>
+<div class="service-card reveal">
+  <img src="img/alongamento.jpg" alt="">
+  <div class="overlay">
+    <h3>Alongamento em Gel</h3>
+    <a href="alongamento.html" class="btn">Saiba Mais</a>
+  </div>
+</div>
+<div class="service-card reveal">
+  <img src="img/make.jpg" alt="">
+  <div class="overlay">
+    <h3>Maquiagem</h3>
+    <a href="maquiagem.html" class="btn">Saiba Mais</a>
+  </div>
+</div>
+<div class="service-card reveal">
+  <img src="img/cabelo.jpg" alt="">
+  <div class="overlay">
+    <h3>Penteados</h3>
+    <a href="penteados.html" class="btn">Saiba Mais</a>
+  </div>
+</div>
+ </div>
+
+    <div class="about">
+      
+      <div class="texto">
+        <h2>Sofisticação, Personalização e Excelência.</h2>
+        <p>O Tutto Amico nasceu da paixão pela beleza e do desejo de oferecer atendimento exclusivo e serviços de alta qualidade. Aqui, cada cliente recebe uma consultoria personalizada para garantir que seu estilo seja autêntico.<br>
+          Localização: Vila das Castanheiras – Osasco, contato com uma equipe especializada e utilizamos produtos premium para garantir beleza sem dano.</p>
+        <a class="btn" href="#">Saiba Mais</a>
+      </div>
+    </div>
+
+    <section class="contato">
+      <h2>Contato</h2>
+      <div><strong>Endereço:</strong> Rua Fictícia, 123 - Vila das Castanheiras, Osasco - SP, 06200-000</div>
+      <div><strong>Telefone:</strong> <a href="tel:+5511999999999">(11) 99999-9999</a></div>
+      <div><strong>E-mail:</strong> <a href="mailto:contato@tuttoamico.com.br">contato@tuttoamico.com.br</a></div>
+      <a href="https://www.google.com/maps/place/Rua+Fictícia,+123,+Osasco,+SP" target="_blank" class="btn">Ver no Google Maps</a>
+    </section>
+  </main>
+  <script>
+    // Efeito de revelação dos cards ao scroll
+    function revealCards(){
+      var cards = document.querySelectorAll('.reveal');
+      for(var i=0; i < cards.length; i++){
+        var windowHeight = window.innerHeight;
+        var elementTop = cards[i].getBoundingClientRect().top;
+        var elementVisible = 150;
+        if(elementTop < windowHeight - elementVisible){
+          cards[i].classList.add('active');
+        }else{
+          cards[i].classList.remove('active');
+        }
+      }
+    }
+    window.addEventListener('scroll', revealCards);
+    window.addEventListener("DOMContentLoaded", revealCards);
+  </script>
+</body>
+</html>
